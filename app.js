@@ -69,7 +69,11 @@ function secondsPerBeat() {
 }
 
 function numBeats() {
-  return TIME_SIGS[state.sigIndex][0];
+  // Compound meters (6/8, 9/8, 12/8) are felt in dotted-quarter beats:
+  // 2, 3, and 4 per measure. 3/8 stays simple triple (3 fast beats).
+  const [num, den] = TIME_SIGS[state.sigIndex];
+  if (den === 8 && num > 3 && num % 3 === 0) return num / 3;
+  return num;
 }
 
 function ensureAudio() {
