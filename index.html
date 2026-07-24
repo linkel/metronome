@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Metronome</title>
+  <meta name="theme-color" content="#12141c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metronome">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="app">
+
+    <!-- Pendulum -->
+    <section id="pendulum-wrap">
+      <svg id="pendulum" viewBox="0 0 200 190" aria-hidden="true">
+        <!-- body -->
+        <path d="M 60 20 L 140 20 L 172 175 L 28 175 Z" class="metro-body"/>
+        <path d="M 60 20 L 140 20 L 172 175 L 28 175 Z" class="metro-body-edge"/>
+        <!-- face slot -->
+        <rect x="93" y="30" width="14" height="115" rx="7" class="metro-slot"/>
+        <!-- arm group: pivots at (100, 160) -->
+        <g id="arm" transform="rotate(0 100 160)">
+          <line x1="100" y1="160" x2="100" y2="34" class="metro-arm"/>
+          <rect id="arm-weight" x="91" y="52" width="18" height="24" rx="4" class="metro-weight"/>
+          <circle cx="100" cy="160" r="7" class="metro-pivot"/>
+        </g>
+        <!-- base plate -->
+        <rect x="20" y="172" width="160" height="12" rx="6" class="metro-base"/>
+      </svg>
+    </section>
+
+    <!-- Tempo -->
+    <section id="tempo-row">
+      <button id="bpm-minus" class="round-btn" aria-label="Decrease tempo">&minus;</button>
+      <div id="bpm-center">
+        <button id="bpm-display" aria-label="Tap to type a tempo">120</button>
+        <div id="bpm-label">BPM &middot; <span id="tempo-name">Allegro</span></div>
+      </div>
+      <button id="bpm-plus" class="round-btn" aria-label="Increase tempo">+</button>
+    </section>
+
+    <!-- Transport -->
+    <section id="transport-row">
+      <button id="tap-btn">TAP</button>
+      <button id="play-btn" aria-label="Start or stop">
+        <svg id="play-icon" viewBox="0 0 24 24"><path d="M8 5 L19 12 L8 19 Z"/></svg>
+        <svg id="stop-icon" viewBox="0 0 24 24" class="hidden"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      </button>
+      <label id="accent-toggle">
+        <input type="checkbox" id="accent-check" checked>
+        <span>Accent<br>beat 1</span>
+      </label>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings">
+      <div class="setting-group">
+        <div class="setting-label">Time signature</div>
+        <div id="timesig-row" class="chip-row"></div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Subdivision</div>
+        <div id="subdiv-row" class="chip-row">
+          <button class="chip subdiv" data-subdiv="quarter" title="Quarter notes">&#9833;</button>
+          <button class="chip subdiv" data-subdiv="eighth" title="Eighth notes">&#9834;&#9834;</button>
+          <button class="chip subdiv" data-subdiv="dotted" title="Dotted eighth + sixteenth">&#9834;&#183;&#9834;</button>
+          <button class="chip subdiv" data-subdiv="triplet" title="Triplets"><span class="trip-num">3</span>&#9834;&#9834;&#9834;</button>
+          <button class="chip subdiv" data-subdiv="sixteenth" title="Sixteenth notes">&#9834;&#9834;&#9834;&#9834;</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Sound</div>
+        <div id="sound-row" class="chip-row">
+          <button class="chip sound" data-sound="wood">Wood</button>
+          <button class="chip sound" data-sound="clear">Clear</button>
+          <button class="chip sound" data-sound="ring">Ring</button>
+        </div>
+      </div>
+
+      <div class="setting-group" id="volume-group">
+        <div class="setting-label">Volume</div>
+        <input type="range" id="volume" min="0" max="100" value="80">
+      </div>
+    </section>
+
+    <!-- Beat dots -->
+    <section id="dots-row" aria-label="Beat indicator"></section>
+
+  </main>
+
+  <!-- BPM numeric entry modal -->
+  <div id="bpm-modal" class="hidden">
+    <div id="bpm-modal-card">
+      <div class="setting-label">Enter tempo (20&ndash;300)</div>
+      <input type="number" id="bpm-input" inputmode="numeric" min="20" max="300">
+      <div id="bpm-modal-btns">
+        <button id="bpm-cancel">Cancel</button>
+        <button id="bpm-ok">Set</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
